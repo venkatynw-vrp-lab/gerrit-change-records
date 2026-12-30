@@ -55,6 +55,11 @@ pub fn sys_process_create(
             ZX_RIGHT_MANAGE_PROCESS,
         )
     })?;
+    // We check the policy against the process calling zx_process_create, which
+    // is the operative policy, rather than against |job_handle|. Access to
+    // |job_handle| is controlled by the rights associated with the handle.
+    ProcessDispatcher::with_current(|up| up.enforce_basic_policy(ZX_POL_NEW_PROCESS))?;
+
     let (new_proc, proc_rights, new_vmar, vmar_rights) =
         ProcessDispatcher::create(job, sp, options)?;
 
