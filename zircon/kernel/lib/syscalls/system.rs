@@ -168,7 +168,7 @@ pub fn sys_system_get_performance_info(
     info_void: UserOutPtr<u8>,
     output_count: UserOutPtr<usize>,
 ) -> Result<(), Status> {
-    validate_system_resource(resource, ZX_RSRC_SYSTEM_CPU_BASE)?;
+    validate_system_resource(resource, ZX_RSRC_SYSTEM_INFO_BASE)?;
 
     let num_cpus = PerCpu::processor_count();
     if info_count != num_cpus {
