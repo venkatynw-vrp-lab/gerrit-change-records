@@ -38,11 +38,6 @@ pub fn sys_process_create(
         return Err(Status::INVALID_ARGS);
     }
 
-    // We check the policy against the process calling zx_process_create, which
-    // is the operative policy, rather than against |job_handle|. Access to
-    // |job_handle| is controlled by the rights associated with the handle.
-    ProcessDispatcher::with_current(|up| up.enforce_basic_policy(ZX_POL_NEW_PROCESS))?;
-
     // copy out the name
     let mut buf = [MaybeUninit::<u8>::uninit(); ZX_MAX_NAME_LEN];
     let sp = copy_user_name(name_ptr, name_len, &mut buf)?;
