@@ -7,7 +7,7 @@ pub fn sys_system_suspend_enter(
     num_entries: u32,
     actual_entries: UserOutPtr<u32>,
 ) -> Result<(), Status> {
-    validate_system_resource(resource, ZX_RSRC_SYSTEM_CPU_BASE)?;
+    validate_system_resource(resource, ZX_RSRC_SYSTEM_INFO_BASE)?;
 
     // SAFETY: Syscalls execute in normal userspace-backed thread context after
     // `LK_INIT_LEVEL_PLATFORM` has completed, with no spinlocks, `HotplugLock`, `TransitionLock`,
